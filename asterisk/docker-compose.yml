@@ -1,0 +1,12 @@
+services:
+  asterisk:
+    image: andrius/asterisk:latest
+    container_name: truline-asterisk
+    network_mode: host
+    restart: unless-stopped
+    volumes:
+      - ./config/pjsip.conf:/etc/asterisk/pjsip.conf:ro
+      - ./config/extensions.conf:/etc/asterisk/extensions.conf:ro
+      - ./config/ari.conf:/etc/asterisk/ari.conf:ro
+      - ./config/http.conf:/etc/asterisk/http.conf:ro
+      - ./sounds:/var/lib/asterisk/sounds/custom

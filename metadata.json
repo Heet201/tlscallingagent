@@ -1,0 +1,7 @@
+{
+  "name": "Trueline Solution",
+  "description": "AI Voice Calling Platform for Sales, Support, and Inquiries. Create custom AI agents that talk like humans.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

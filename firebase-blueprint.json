@@ -1,0 +1,72 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "User account information",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Agent": {
+      "title": "AI Agent",
+      "description": "Voice agent configuration",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "personality": { "type": "string" },
+        "prompt": { "type": "string" },
+        "language": { "type": "string" },
+        "voice": { "type": "string" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "personality"]
+    },
+    "Campaign": {
+      "title": "Campaign",
+      "description": "Bulk call campaign details",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "name": { "type": "string" },
+        "agentId": { "type": "string" },
+        "status": { "type": "string", "enum": ["draft", "active", "completed", "paused"] },
+        "leadsCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "name", "agentId", "status"]
+    },
+    "CallLog": {
+      "title": "Call Log",
+      "description": "Detailed record of an AI call",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "agentId": { "type": "string" },
+        "campaignId": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["completed", "failed", "no-answer"] },
+        "duration": { "type": "number" },
+        "transcript": { "type": "string" },
+        "sentiment": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "phoneNumber", "status"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/agents/{agentId}": { "schema": "Agent", "description": "Agent configurations" },
+    "/campaigns/{campaignId}": { "schema": "Campaign", "description": "Bulk campaigns" },
+    "/callLogs/{logId}": { "schema": "CallLog", "description": "Call records" }
+  }
+}
